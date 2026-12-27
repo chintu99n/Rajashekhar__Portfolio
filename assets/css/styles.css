@@ -274,7 +274,24 @@ img {
   box-shadow: 0 -1px 4px rgba(0, 0, 0,.15);
 }
 
+
+
 /*==================== HOME ====================*/
+
+.home__name {
+    background: linear-gradient(
+        90deg,
+        #45707c,
+        #7a66e1,
+        #6c3f75
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+    display: inline-block;
+}
+
 .home__container{
   gap: 1rem;
 }
