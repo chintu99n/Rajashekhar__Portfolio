@@ -167,3 +167,52 @@ themeButton.addEventListener('click', () => {
     localStorage.setItem('selected-theme', getCurrentTheme())
     localStorage.setItem('selected-icon', getCurrentIcon())
 })
+
+// Contact Form Submission
+const contactForm = document.getElementById("contact-form");
+const contactStatus = document.getElementById("contact-status");
+const contactSubmit = document.getElementById("contact-submit");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        contactSubmit.disabled = true;
+        contactSubmit.innerHTML = 'Sending... <i class="uil uil-spinner button__icon"></i>';
+        contactStatus.textContent = "";
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: "POST",
+                body: new FormData(contactForm),
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (response.ok) {
+                contactForm.reset();
+
+                contactStatus.textContent =
+                    "✓ Your message has been sent successfully!";
+
+                contactStatus.style.color = "#16a34a";
+            } else {
+                contactStatus.textContent =
+                    "Unable to send your message. Please try again.";
+
+                contactStatus.style.color = "#dc2626";
+            }
+
+        } catch (error) {
+            contactStatus.textContent =
+                "Something went wrong. Please check your connection.";
+
+            contactStatus.style.color = "#dc2626";
+        }
+
+        contactSubmit.disabled = false;
+        contactSubmit.innerHTML =
+            'Send Opportunity <i class="uil uil-message button__icon"></i>';
+    });
+}
